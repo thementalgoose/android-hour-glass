@@ -3,8 +3,8 @@ minSdk = "26"
 compileSdk = "37"
 targetSdk = "37"
 
-kotlin = "2.4.21"
-ksp = "2.3.14" # Update with kotlin https://github.com/google/ksp/releases
+kotlin = "2.5.0"
+ksp = "2.3.15" # Update with kotlin https://github.com/google/ksp/releases
 dagger = "2.60.1"
 androidx_activity = "1.13.0"
 androidx_hilt = "1.4.0"
