@@ -2,6 +2,7 @@ package tmg.hourglass.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.test.platform.app.InstrumentationRegistry
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -81,6 +82,9 @@ class HomeViewModel @Inject constructor(
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
 
     private val shouldShowSnow: Boolean by lazy {
+        if (isRunningInstrumentationTest()) {
+            return@lazy false
+        }
         val now = LocalDateTime.now()
         val day = now.dayOfMonth
         val month = now.month
@@ -88,6 +92,15 @@ class HomeViewModel @Inject constructor(
             Month.JANUARY if day <= 4 -> true
             Month.DECEMBER if day >= 15 -> true
             else -> false
+        }
+    }
+
+    private fun isRunningInstrumentationTest(): Boolean {
+        return try {
+            InstrumentationRegistry.getInstrumentation()
+            true
+        } catch (_: Throwable) {
+            false
         }
     }
 

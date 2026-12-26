@@ -19,7 +19,11 @@ class HourglassAndroidLibraryConventionPlugin : Plugin<Project> {
             // Configure Android extension
             extensions.configure<LibraryExtension> {
                 // SDK versions
-                compileSdk = libs.findVersion("compileSdk").get().toString().toInt()
+                compileSdk {
+                    version = release(libs.findVersion("compileSdk").get().toString().toInt()) {
+                        minorApiLevel = libs.findVersion("compileSdkMinor").get().toString().toInt()
+                    }
+                }
 
                 defaultConfig {
                     minSdk = libs.findVersion("minSdk").get().toString().toInt()
