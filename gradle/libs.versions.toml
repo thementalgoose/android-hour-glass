@@ -1,6 +1,7 @@
 [versions]  # ===========================================================================
 minSdk = "26"
 compileSdk = "37"
+compileSdkMinor = "1"
 targetSdk = "37"
 
 kotlin = "2.4.21"
